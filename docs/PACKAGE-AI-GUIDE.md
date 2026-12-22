@@ -603,14 +603,10 @@ SVG 示例（`media/graphics/circuit-resistor.svg`）：
 - 每个用例独立运行，`stdin` 按行喂给 `input()`；输出与期望输出按“**每行去掉行尾空白、去掉末尾空行、统一换行符**”后比较，大小写敏感。
 - 全部用例通过才得满分；判分比例 = 通过用例数 / 用例数。
 - `hidden=true` 的用例在界面上只显示通过情况，不显示输入和期望输出。
-- `timeoutMs` 限制 100–5000；另有 40 万步执行上限，防止死循环。
-- 内置解释器支持：
-  - 变量、赋值、`+=` 等增强赋值、`+ - * / // % **`、比较、`and/or/not/in`、`True/False/None`
-  - `print`、`input`、`int`、`float`、`str`、`bool`、`len`、`range`、`abs`、`round`、`sum`、`min`、`max`、`list`
-  - `if/elif/else`、`for ... in ...`、`while`、`break`、`continue`、`pass`
-  - `def` / `return`（支持递归，但受步数上限约束）、列表、字符串、索引、`append`/`pop`、字符串 `upper/lower/strip/split/replace`、f-string
-  - 列表推导式、字典、集合、`try/except`、`import`、`class`、生成器、`lambda`、文件与网络操作、三引号字符串**不支持**，会返回明确错误。
-- 考点请限定在上述子集；若需要更完整 Python，请使用外部评测服务而不是本内置解释器。
+- `timeoutMs` 限制 100–5000；由 PocketPy 看门狗按超时中止死循环。每个测试用例使用全新的解释器状态。
+- 应用内嵌 **PocketPy 2.2.1**（C11、MIT、轻量）作为 Python 3.x 执行引擎，不再使用自研子集解释器。它支持常见 Python 3 语法：变量与运算、条件/循环、函数与递归、类与单继承、`lambda`、列表/字典/集合/元组、推导式、`try/except`、`with`、f-string、`yield` 生成器函数、解包、常用内置函数与部分标准模块（如 `math`、`random`、`json`、`collections`、`functools`、`datetime`、`typing` 等，具体以 PocketPy 2.2.1 为准）。
+- 它仍**不是完整 CPython**，生成学习包时请避开这些已知差异：生成器表达式 `(x for x in items)` 不支持；`try/except` 的 `else` / `finally` 不支持；继承只支持单继承；`match/case` 只做值比较，不支持类模式/捕获模式；整数为 64 位而不是任意精度；`__slots__`、`__del__`、完整描述符/元类协议不支持；没有 `sys.path` 搜索，不能加载 CPython 二进制扩展；文件/网络等 OS 模块未启用。完整差异见 [PocketPy Comparison with CPython](https://pocketpy.github.io/features/differences/)。
+- 题目作者应优先使用常见 Python 3 语法，并在导入前用 PocketPy 实际跑一遍；若题目依赖 CPython 专有能力，应改用应用外评测，而不是把差异留给学生。
 
 ---
 

@@ -16,7 +16,7 @@
 - **评分与建议**：评分算法完全由包内 `scoring.json` 的维度权重、难度系数、部分得分、合格线与规则条件驱动；输出百分制总分、能力维度、掌握等级与建议。
 - **六类仿真**（全部由包内 `simulations.json` 配置）：
   1. 电路仿真（直流 MNA 求解、元件拖放、端口拖线、开关/滑杆、测量读数、故障点选、波形确认）
-  2. Python 编程仿真（代码编辑、样例/隐藏用例、内置安全子集解释器）
+  2. Python 编程仿真（代码编辑、样例/隐藏用例、内嵌 PocketPy 2.2.1 引擎）
   3. 拓扑 / 流程图仿真（节点放置、拖动、拖拽连线、方向边、故障点选）
   4. 等轴测 3D 装配仿真（零件拖放、工位、旋转、顺序）
   5. 表单 / 业务流程仿真（字段校验、条件显示、分支路径、答案检查）
@@ -71,7 +71,7 @@ media/            # 可选：图片、graphics/*.svg、models/*.obj + .mtl
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前调试包构建通过，核心单元测试覆盖 Python 子集解释器、直流电路求解器、样例包解析与评分算法。
+当前调试包构建通过，核心单元测试覆盖直流电路求解器、样例包解析与评分算法；Python 仿真使用 NDK 编译的内嵌 PocketPy 引擎。
 
 ## 源码结构
 
@@ -88,7 +88,7 @@ app/src/main/java/com/qian/emooo/
 │   ├── ScoringEngine.kt            维度权重评分与建议规则
 │   └── ExamBuilder.kt              组卷、抽题、分值覆盖
 ├── sim/
-│   ├── PythonMini.kt               Python 子集解释器
+│   ├── PythonEngine.kt            JNI 调用内嵌 PocketPy
 │   ├── CircuitSolver.kt            直流改进节点法求解
 │   ├── CircuitSimulation.kt        电路交互 + 波形确认
 │   ├── PythonSimulation.kt         Python 仿真
@@ -107,7 +107,7 @@ app/src/main/java/com/qian/emooo/
 
 ## 已知边界
 
-- Python 仿真是**内置子集解释器**，不是完整 CPython，也不访问文件/网络；考点请按手册子集编写。
+- Python 仿真内嵌 **PocketPy 2.2.1**（轻量 C11 解释器），支持常见 Python 3 语法，但仍不是完整 CPython；生成器表达式、`try` 的 `else/finally`、CPython 扩展、文件/网络模块等有差异，详见手册 7.2 节。
 - 电路求解器为直流线性网络，不含交流相量、动态元件与数字逻辑仿真；波形确认是独立的示波器匹配交互。
 - “3D”装配的工作台采用应用内置等轴测 Canvas 投影，不依赖外部 3D 引擎；零件是包内 `parts[].model` 指向的 OBJ 网格，应用负责解析、遮挡排序、着色与旋转。
 - `sim.timeLimitSeconds` 是元数据；官方倒计时由整卷 `durationMinutes` 强制。
@@ -117,4 +117,5 @@ app/src/main/java/com/qian/emooo/
 
 - 本项目源代码：GPL-3.0-or-later，见 [LICENSE](LICENSE)。
 - mochi-compose / mochi-icons：Apache-2.0，第三方声明见 [docs/THIRD_PARTY_NOTICES-mochi.md](docs/THIRD_PARTY_NOTICES-mochi.md)。
+- PocketPy 2.2.1：MIT，第三方声明见 [docs/THIRD_PARTY_NOTICES-pocketpy.md](docs/THIRD_PARTY_NOTICES-pocketpy.md)。
 - 由用户导入的学习包内容（题库、课程、建议等）的版权与许可由包作者在 `manifest.license` 中声明，不随本项目分发。

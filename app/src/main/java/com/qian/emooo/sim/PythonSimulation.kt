@@ -72,7 +72,7 @@ fun PythonSimulation(sim: Simulation, onResult: (Double, String) -> Unit) {
         if (running) return
         running = true
         scope.launch {
-            val result = withContext(Dispatchers.Default) { PythonMini().run(code, stdin, timeout) }
+            val result = withContext(Dispatchers.Default) { PythonEngine.run(code, stdin, timeout.toInt()) }
             output = result.output
             error = result.error
             running = false
@@ -90,8 +90,8 @@ fun PythonSimulation(sim: Simulation, onResult: (Double, String) -> Unit) {
         scope.launch {
             val results = withContext(Dispatchers.Default) {
                 tests.map { t ->
-                    val r = PythonMini().run(code, t.stdin, timeout)
-                    r.error == null && PythonMini.outputMatches(t.expectedOutput, r.output)
+                    val r = PythonEngine.run(code, t.stdin, timeout.toInt())
+                    r.error == null && PythonEngine.outputMatches(t.expectedOutput, r.output)
                 }
             }
             testResults = results
