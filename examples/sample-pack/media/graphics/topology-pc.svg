@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" width="100" height="80">
+  <rect x="16" y="12" width="68" height="44" rx="6" fill="var(--container)" stroke="var(--primary)" stroke-width="3"/>
+  <rect x="23" y="19" width="54" height="30" fill="var(--surface)" stroke="var(--outlineVariant)" stroke-width="2"/>
+  <line x1="50" y1="56" x2="50" y2="66" fill="none" stroke="var(--primary)" stroke-width="3"/>
+  <line x1="34" y1="68" x2="66" y2="68" fill="none" stroke="var(--primary)" stroke-width="3"/>
+</svg>

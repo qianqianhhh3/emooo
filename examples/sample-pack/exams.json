@@ -1,0 +1,103 @@
+{
+  "exams": [
+    {
+      "id": "exam_full",
+      "title": "易模综合验证卷",
+      "description": "覆盖全部题型与六类仿真任务，用于验证评分流程。",
+      "category": "51",
+      "durationMinutes": 45,
+      "passScore": 60,
+      "scoringProfileId": "default",
+      "shuffle": false,
+      "seed": 20261223,
+      "sections": [
+        {
+          "id": "part_questions",
+          "title": "基础知识与基本操作",
+          "kind": "questions",
+          "questionIds": [
+            "q_single_ohm",
+            "q_multi_instrument",
+            "q_bool_short",
+            "q_fill_ohm",
+            "q_numeric_series",
+            "q_short_symbol",
+            "q_code_output",
+            "q_code_fill",
+            "q_sort_steps",
+            "q_truth_xor",
+            "q_hotspot",
+            "q_identify"
+          ],
+          "count": 0,
+          "shuffle": false
+        },
+        {
+          "id": "part_sims",
+          "title": "仿真任务",
+          "kind": "simulations",
+          "simulationIds": [
+            "sim_circuit_basic",
+            "sim_circuit_fault",
+            "sim_python_sum",
+            "sim_topology_lan",
+            "sim_assembly_box",
+            "sim_form_finance",
+            "sim_lab_mix"
+          ],
+          "count": 0,
+          "shuffle": false
+        }
+      ]
+    },
+    {
+      "id": "exam_quick",
+      "title": "快速抽题验证卷",
+      "description": "由 filters + count 自动抽题，验证组卷逻辑。",
+      "category": "51",
+      "durationMinutes": 20,
+      "passScore": 60,
+      "scoringProfileId": "default",
+      "shuffle": true,
+      "seed": 7,
+      "sections": [
+        {
+          "id": "quick_q",
+          "title": "随机题目",
+          "kind": "questions",
+          "filters": {
+            "categories": [
+              "51"
+            ],
+            "questionTypes": [
+              "single",
+              "multiple",
+              "boolean",
+              "fill",
+              "numeric"
+            ]
+          },
+          "count": 5,
+          "pointsEach": 4,
+          "shuffle": true
+        },
+        {
+          "id": "quick_s",
+          "title": "随机仿真",
+          "kind": "simulations",
+          "filters": {
+            "categories": [
+              "51"
+            ],
+            "engines": [
+              "python",
+              "topology"
+            ]
+          },
+          "count": 2,
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

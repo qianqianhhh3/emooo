@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "simulations"
+  ],
+  "properties": {
+    "simulations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "engine",
+          "title",
+          "config"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "circuit",
+              "python",
+              "topology",
+              "assembly3d",
+              "form",
+              "lab"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "points": {
+            "type": "number",
+            "minimum": 0
+          },
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "task",
+              "sandbox"
+            ],
+            "default": "task"
+          },
+          "timeLimitSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "config": {
+            "type": "object",
+            "description": "引擎专属配置，详见 docs/PACKAGE-AI-GUIDE.md。"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emooo package directory contract",
+  "type": "object",
+  "required": [
+    "manifest.json",
+    "courses.json",
+    "questions.json",
+    "exams.json",
+    "scoring.json",
+    "simulations.json"
+  ],
+  "properties": {
+    "manifest.json": {
+      "$ref": "manifest.schema.json"
+    },
+    "courses.json": {
+      "$ref": "courses.schema.json"
+    },
+    "questions.json": {
+      "$ref": "questions.schema.json"
+    },
+    "exams.json": {
+      "$ref": "exams.schema.json"
+    },
+    "scoring.json": {
+      "$ref": "scoring.schema.json"
+    },
+    "simulations.json": {
+      "$ref": "simulations.schema.json"
+    },
+    "media/**": {
+      "type": "object",
+      "description": "可选图片资源，路径由题目的 media[].src 或课程的 image block 引用。"
+    }
+  },
+  "additionalProperties": true
+}

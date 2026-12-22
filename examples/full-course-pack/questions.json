@@ -1,0 +1,405 @@
+{
+  "questions": [
+    {
+      "id": "q_single_ohm",
+      "type": "single",
+      "category": "51",
+      "topic": "欧姆定律",
+      "difficulty": 1,
+      "points": 3,
+      "stem": "电阻为 6 Ω 的导体两端加 12 V 电压，通过它的电流是多少？",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.5 A"
+        },
+        {
+          "id": "b",
+          "text": "2 A"
+        },
+        {
+          "id": "c",
+          "text": "6 A"
+        },
+        {
+          "id": "d",
+          "text": "72 A"
+        }
+      ],
+      "answer": "b",
+      "explanation": "I = U / R = 12 / 6 = 2 A。",
+      "tags": [
+        "电路",
+        "计算"
+      ]
+    },
+    {
+      "id": "q_multi_instrument",
+      "type": "multiple",
+      "category": "51",
+      "topic": "仪器使用",
+      "difficulty": 2,
+      "points": 4,
+      "stem": "关于电压表和电流表的使用，下列说法正确的是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "电压表与被测元件并联"
+        },
+        {
+          "id": "b",
+          "text": "电流表与被测支路串联"
+        },
+        {
+          "id": "c",
+          "text": "可以把电流表直接并在电源两端"
+        },
+        {
+          "id": "d",
+          "text": "使用前需要选择合适量程"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "电流表内阻很小，直接并在电源两端会形成近似短路。",
+      "tags": [
+        "仪器",
+        "安全"
+      ]
+    },
+    {
+      "id": "q_bool_short",
+      "type": "boolean",
+      "category": "51",
+      "topic": "安全用电",
+      "difficulty": 1,
+      "points": 2,
+      "stem": "判断：连接电路时，开关应断开，接线完成并检查后再闭合开关。",
+      "answer": true,
+      "explanation": "先断电接线是基本操作规范。",
+      "tags": [
+        "安全"
+      ]
+    },
+    {
+      "id": "q_fill_ohm",
+      "type": "fill",
+      "category": "51",
+      "topic": "欧姆定律",
+      "difficulty": 1,
+      "points": 3,
+      "stem": "欧姆定律的表达式是 U = ______ × R，其中 I 表示 ______。请依次填写两个空。",
+      "answer": [
+        "I",
+        "电流"
+      ],
+      "accept": [
+        "I=电流"
+      ],
+      "explanation": "U = I × R，I 是电流。",
+      "tags": [
+        "公式"
+      ]
+    },
+    {
+      "id": "q_numeric_series",
+      "type": "numeric",
+      "category": "51",
+      "topic": "串联电路",
+      "difficulty": 2,
+      "points": 3,
+      "stem": "两个电阻 2 Ω 和 4 Ω 串联，总电阻为多少欧姆？",
+      "answer": 6,
+      "tolerance": 0.01,
+      "explanation": "串联电阻相加：2 + 4 = 6 Ω。",
+      "tags": [
+        "计算"
+      ]
+    },
+    {
+      "id": "q_short_symbol",
+      "type": "short",
+      "category": "51",
+      "topic": "电阻",
+      "difficulty": 1,
+      "points": 2,
+      "stem": "电阻的单位名称是什么？填中文名称，或写出单位符号。",
+      "answer": "欧姆",
+      "acceptRegex": [
+        "^欧姆$",
+        "^Ω$"
+      ],
+      "explanation": "电阻的单位是欧姆，符号 Ω。",
+      "tags": [
+        "单位"
+      ]
+    },
+    {
+      "id": "q_code_output",
+      "type": "single",
+      "category": "51",
+      "topic": "Python 循环",
+      "difficulty": 2,
+      "points": 3,
+      "stem": "阅读下面的 Python 代码，输出是什么？\n\ns = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        }
+      ],
+      "answer": "b",
+      "explanation": "循环累加 1 + 2 + 3 = 6。",
+      "tags": [
+        "Python"
+      ]
+    },
+    {
+      "id": "q_code_fill",
+      "type": "code-fill",
+      "category": "51",
+      "topic": "Python 循环",
+      "difficulty": 2,
+      "points": 3,
+      "stem": "补全代码，使函数返回 1 到 n 的和。",
+      "template": "def total(n):\n    s = 0\n    for i in range(1, n + 1):\n        s ______ i\n    return s",
+      "answer": [
+        "+="
+      ],
+      "explanation": "累加使用 s += i。",
+      "tags": [
+        "代码填空"
+      ]
+    },
+    {
+      "id": "q_sort_steps",
+      "type": "sort",
+      "category": "51",
+      "topic": "实验步骤",
+      "difficulty": 2,
+      "points": 4,
+      "stem": "把连接串联电路并测量的步骤按正确顺序排列。",
+      "sortItems": [
+        {
+          "id": "s1",
+          "text": "闭合开关，观察读数"
+        },
+        {
+          "id": "s3",
+          "text": "检查电路无误"
+        },
+        {
+          "id": "s2",
+          "text": "按电路图连接导线"
+        },
+        {
+          "id": "s4",
+          "text": "断开开关，整理器材"
+        }
+      ],
+      "answer": [
+        "s2",
+        "s3",
+        "s1",
+        "s4"
+      ],
+      "explanation": "先接线、再检查、后闭合开关读数，最后断开整理。",
+      "tags": [
+        "实验"
+      ]
+    },
+    {
+      "id": "q_truth_xor",
+      "type": "truth",
+      "category": "51",
+      "topic": "数字逻辑",
+      "difficulty": 3,
+      "points": 4,
+      "stem": "完成异或门（XOR）的真值表，用 0 和 1 填写输出 Y。",
+      "truthColumns": [
+        "输出 Y"
+      ],
+      "rows": [
+        {
+          "label": "A=0, B=0",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "label": "A=0, B=1",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "label": "A=1, B=0",
+          "cells": [
+            ""
+          ]
+        },
+        {
+          "label": "A=1, B=1",
+          "cells": [
+            ""
+          ]
+        }
+      ],
+      "answer": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "explanation": "两个输入不同时输出 1，相同时输出 0。",
+      "tags": [
+        "逻辑门"
+      ]
+    },
+    {
+      "id": "q_hotspot",
+      "type": "hotspot",
+      "category": "51",
+      "topic": "元件识别",
+      "difficulty": 1,
+      "points": 3,
+      "stem": "在图中点选“电源”的符号。",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/identify.png",
+          "alt": "三个电路元件符号"
+        }
+      ],
+      "regions": [
+        {
+          "id": "a",
+          "label": "A",
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.25,
+          "h": 0.56
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "x": 0.37,
+          "y": 0.22,
+          "w": 0.25,
+          "h": 0.56
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "x": 0.69,
+          "y": 0.22,
+          "w": 0.25,
+          "h": 0.56
+        }
+      ],
+      "answer": "b",
+      "explanation": "B 是电池（电源）符号：长短线交替表示正负极。",
+      "tags": [
+        "识别"
+      ]
+    },
+    {
+      "id": "q_identify",
+      "type": "identify",
+      "category": "51",
+      "topic": "元件识别",
+      "difficulty": 1,
+      "points": 2,
+      "stem": "图中中间的符号表示什么元件？",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/identify.png",
+          "alt": "三个电路元件符号"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "电阻"
+        },
+        {
+          "id": "b",
+          "text": "电源"
+        },
+        {
+          "id": "c",
+          "text": "开关"
+        },
+        {
+          "id": "d",
+          "text": "电容"
+        }
+      ],
+      "answer": "b",
+      "explanation": "中间为电源（电池）符号。",
+      "tags": [
+        "识别"
+      ]
+    },
+    {
+      "id": "q_code_answer",
+      "type": "code",
+      "category": "51",
+      "topic": "Python 输出",
+      "difficulty": 1,
+      "points": 2,
+      "stem": "请写出把表达式 3 + 4 的结果输出到屏幕的 Python 语句。",
+      "answer": "print(3 + 4)",
+      "acceptRegex": [
+        "^\\s*print\\(\\s*3\\s*\\+\\s*4\\s*\\)\\s*$"
+      ],
+      "explanation": "print() 会输出括号内表达式的值：7。",
+      "tags": [
+        "Python",
+        "代码"
+      ]
+    },
+    {
+      "id": "q_short_command",
+      "type": "short",
+      "category": "51",
+      "topic": "网络命令",
+      "difficulty": 1,
+      "points": 2,
+      "stem": "在 Windows 命令行中，查看本机网络配置（包括 IP 地址）的命令是什么？",
+      "answer": "ipconfig",
+      "acceptRegex": [
+        "^\\s*ipconfig\\s*$"
+      ],
+      "explanation": "ipconfig 用于查看本机 IP 配置。",
+      "tags": [
+        "网络",
+        "命令"
+      ]
+    }
+  ]
+}

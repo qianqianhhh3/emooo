@@ -1,0 +1,17 @@
+{
+  "format": "emooo.package",
+  "formatVersion": 1,
+  "id": "org.emooo.fullcourse.demo",
+  "name": "易模全功能课程包",
+  "version": "1.0.0",
+  "author": "emooo 课程样例",
+  "description": "一门可直接导入的完整训练课程：电路、数字逻辑、Python、网络基础、3D 装配、表单流程与虚拟实验。覆盖 12 种题型与六类仿真，用于查看应用的每一处实现。",
+  "license": "CC0-1.0",
+  "categories": [
+    "51",
+    "46",
+    "53"
+  ],
+  "createdAt": "2026-12-23",
+  "icon": "media/icon.png"
+}

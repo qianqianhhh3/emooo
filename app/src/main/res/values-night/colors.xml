@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emooo_background">#0B1411</color>
+    <color name="emooo_surface">#111C18</color>
+    <color name="emooo_on_surface">#E6EEE9</color>
+</resources>

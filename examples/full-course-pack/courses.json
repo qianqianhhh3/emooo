@@ -1,0 +1,574 @@
+{
+  "courses": [
+    {
+      "id": "c_ohm",
+      "title": "电路基础与排故",
+      "description": "从电压、电流、电阻到串联接线、读数与故障排查，配电路仿真与波形确认。",
+      "category": "51",
+      "tags": [
+        "电工",
+        "电路"
+      ],
+      "estimatedMinutes": 45,
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "电压、电流与电阻",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "三个基本量"
+            },
+            {
+              "type": "paragraph",
+              "text": "电压 U 是两点之间的电势差，电流 I 是单位时间通过截面的电荷量，电阻 R 表示导体对电流的阻碍。三者满足 U = I × R。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "电压单位：伏特（V）",
+                "电流单位：安培（A）",
+                "电阻单位：欧姆（Ω）"
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "测量电压时电压表并联在被测元件两端；测量电流时电流表串联在支路中。"
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "text": "U = 6.0\nR = 6.0\nI = U / R\nprint(I)  # 1.0"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_ohm_1",
+              "title": "例题 1：基本 Ohm 定律",
+              "stem": "一个 6 Ω 的电阻两端加 12 V 电压，求通过它的电流。",
+              "steps": [
+                "写出公式：I = U / R。",
+                "代入已知量：I = 12 V / 6 Ω。",
+                "计算并带单位：I = 2 A。"
+              ],
+              "answer": "2 A",
+              "questionId": "q_single_ohm"
+            },
+            {
+              "id": "ex_ohm_2",
+              "title": "例题 2：公式变形",
+              "stem": "U = 6 V，R = 6 Ω，求电流 I；若电流为 3 A，R 不变，电压应为多少？",
+              "steps": [
+                "先求电流：I = U / R = 6 / 6 = 1 A。",
+                "再用 U = I × R 求新电压：U = 3 × 6 = 18 V。"
+              ],
+              "answer": "I = 1 A；U = 18 V",
+              "questionId": "q_fill_ohm"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "title": "串联电路的接线顺序",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "先断电，再接线"
+            },
+            {
+              "type": "paragraph",
+              "text": "把电源正极经过开关、负载再回到负极，形成闭合回路。检查无误后再闭合开关，观察电流与电压。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "电源正极 → 开关 a 端",
+                "开关 b 端 → 电阻 a 端",
+                "电阻 b 端 → 电源负极",
+                "电压表并联在电阻两端"
+              ]
+            },
+            {
+              "type": "image",
+              "text": "media/identify.png"
+            },
+            {
+              "type": "tip",
+              "text": "读完这节后，在题库里做一次“单题练习”，再去仿真页自己接一遍。"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_series_1",
+              "title": "例题 1：串联总电阻",
+              "stem": "R1 = 2 Ω 与 R2 = 4 Ω 串联，求总电阻；若电源为 12 V，求电流。",
+              "steps": [
+                "串联电阻相加：R总 = R1 + R2 = 2 + 4 = 6 Ω。",
+                "串联电流处处相等：I = U / R总 = 12 / 6 = 2 A。"
+              ],
+              "answer": "R总 = 6 Ω，I = 2 A",
+              "questionId": "q_numeric_series"
+            },
+            {
+              "id": "ex_series_2",
+              "title": "例题 2：接线顺序",
+              "stem": "用伏安法测电阻时，连接电路的先后顺序应该怎样安排？",
+              "steps": [
+                "断开开关，按电路图连接电源、开关、电阻和电表。",
+                "检查接线与量程，确认没有短路。",
+                "闭合开关，读数并记录。",
+                "断开开关，整理器材。"
+              ],
+              "answer": "断开关 → 接线 → 检查 → 闭合读数 → 断开整理",
+              "questionId": "q_sort_steps"
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "title": "读数、波形与排故",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "先看读数，再看拓扑"
+            },
+            {
+              "type": "paragraph",
+              "text": "电压表并联、电流表串联。闭合开关前先检查导线有没有把电源直接短路；读数异常时，先量元件两端电压，再逐段排除。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "电压表读数接近电源电压，常见于分压或开路",
+                "电流为零、灯泡不亮，优先怀疑开路或开关未闭合",
+                "灯泡亮度异常，检查电阻值与电源电压"
+              ]
+            },
+            {
+              "type": "image",
+              "text": "media/identify.png"
+            },
+            {
+              "type": "tip",
+              "text": "电路仿真里可以拖拽端点重新接线；故障题需要点选元件，成功后会出现逐项评分反馈。"
+            },
+            {
+              "type": "code",
+              "language": "text",
+              "text": "U = I * R\nI = U / R\nR = U / I"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_read_1",
+              "title": "例题 1：电表读数",
+              "stem": "6 V 电源与 6 Ω 电阻组成闭合回路，电压表并联在电阻两端，电压表和电流表读数各是多少？",
+              "steps": [
+                "回路电流 I = U / R = 6 / 6 = 1 A。",
+                "电阻两端电压等于电源电压 6 V。",
+                "电压表并联测电压，读数为 6 V；电流表串联测电流，读数为 1 A。"
+              ],
+              "answer": "电压表 6 V，电流表 1 A"
+            },
+            {
+              "id": "ex_fault_1",
+              "title": "例题 2：故障排查",
+              "stem": "闭合开关后灯泡不亮，电流表无读数，但电源两端电压正常。最可能是什么原因？",
+              "steps": [
+                "电流表无读数说明回路没有形成闭合通路。",
+                "电源电压正常，排除电源本身故障。",
+                "逐段检查开关、导线和电阻，找到开路点并修复或更换。"
+              ],
+              "answer": "回路中存在开路（如开关未闭合、导线断开或元件损坏）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_python",
+      "title": "Python 编程基础",
+      "description": "range 循环、函数返回值、输入输出与测试，配合内置 Python 仿真。",
+      "category": "51",
+      "tags": [
+        "Python",
+        "编程"
+      ],
+      "estimatedMinutes": 35,
+      "lessons": [
+        {
+          "id": "p1",
+          "title": "range 与累加",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "用循环累加"
+            },
+            {
+              "type": "paragraph",
+              "text": "range(1, n + 1) 依次给出 1 到 n。把每个数累加到变量 s 中，最后输出 s。"
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "text": "def total(n):\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    return s\n\nprint(total(10))  # 55"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_py_1",
+              "title": "例题 1：循环累加",
+              "stem": "下面代码输出什么？\n\ns = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",
+              "steps": [
+                "range(1, 4) 依次产生 1、2、3。",
+                "s 分别变为 1、3、6。",
+                "循环结束，输出 6。"
+              ],
+              "answer": "6",
+              "questionId": "q_code_output"
+            },
+            {
+              "id": "ex_py_2",
+              "title": "例题 2：代码填空",
+              "stem": "补全函数，使其返回 1 到 n 的和。",
+              "steps": [
+                "在循环体内写 s += i。",
+                "return s 返回累加结果。"
+              ],
+              "answer": "s += i",
+              "questionId": "q_code_fill"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "title": "条件、函数与返回值",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "把判断写进函数"
+            },
+            {
+              "type": "paragraph",
+              "text": "函数接收参数，用 if / elif / else 做判断，再 return 结果。函数执行到 return 就结束，调用它的表达式会得到返回值。"
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "text": "def grade(score):\n    if score >= 60:\n        return 'pass'\n    else:\n        return 'retry'\n\nprint(grade(78))"
+            },
+            {
+              "type": "list",
+              "items": [
+                "返回值可以被变量接收",
+                "条件判断要写清边界（>= 还是 >）",
+                "函数内的变量不会自动泄漏到函数外"
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_py_3",
+              "title": "例题 1：函数返回值",
+              "stem": "def f(x):\n    if x > 0:\n        return 'positive'\n    return 'non-positive'\n\nprint(f(-1))\n输出是什么？",
+              "steps": [
+                "x = -1，不满足 x > 0。",
+                "跳过第一个 return，执行 return 'non-positive'。",
+                "print 输出 non-positive。"
+              ],
+              "answer": "non-positive"
+            },
+            {
+              "id": "ex_py_4",
+              "title": "例题 2：把判断写进函数",
+              "stem": "写一个函数 grade(score)，score ≥ 60 返回 'pass'，否则返回 'retry'。",
+              "steps": [
+                "定义 def grade(score):。",
+                "使用 if score >= 60: return 'pass'。",
+                "否则 return 'retry'。"
+              ],
+              "answer": "def grade(score):\n    if score >= 60:\n        return 'pass'\n    return 'retry'"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "title": "输入、输出与测试",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "用测试验证程序"
+            },
+            {
+              "type": "paragraph",
+              "text": "input() 读取一行文本，需要数字时用 int() 转换。把不同规模的输入代入程序，检查边界值、空输入和较大的 n。"
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "text": "n = int(input())\ns = 0\nfor i in range(1, n + 1):\n    s += i\nprint(s)"
+            },
+            {
+              "type": "tip",
+              "text": "题库中的多选、填空和代码填空会逐项判分；Python 仿真里隐藏用例只显示通过情况。"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_py_5",
+              "title": "例题 1：输入转换",
+              "stem": "读取一行输入并输出它的两倍，应该怎样写？",
+              "steps": [
+                "用 input() 读取字符串。",
+                "用 int() 转成整数。",
+                "乘以 2 后 print 输出。"
+              ],
+              "answer": "n = int(input())\nprint(n * 2)"
+            },
+            {
+              "id": "ex_py_6",
+              "title": "例题 2：边界测试",
+              "stem": "求 1 到 n 的和，至少应该测试哪些输入？",
+              "steps": [
+                "最小规模：n = 1，结果为 1。",
+                "普通规模：n = 5，结果为 15。",
+                "较大规模：n = 100，结果为 5050。"
+              ],
+              "answer": "n = 1、5、100 等边界与普通用例"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_network",
+      "title": "数字逻辑与网络基础",
+      "description": "逻辑门、真值表、局域网拓扑与排障。",
+      "category": "51",
+      "tags": [
+        "数字逻辑",
+        "网络"
+      ],
+      "estimatedMinutes": 30,
+      "lessons": [
+        {
+          "id": "n1",
+          "title": "逻辑门与真值表",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "异或门为什么能比较两个输入"
+            },
+            {
+              "type": "paragraph",
+              "text": "异或门（XOR）在两个输入不同时输出 1，相同时输出 0。真值表把每种输入组合都列出来，便于检查逻辑是否完整。"
+            },
+            {
+              "type": "image",
+              "text": "media/truth-table.png"
+            },
+            {
+              "type": "list",
+              "items": [
+                "AND：全 1 才为 1",
+                "OR：有 1 就为 1",
+                "XOR：不同为 1、相同为 0"
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "题库的真值表题可以逐格输入 0/1，提交后会按格子给分。"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_xor_1",
+              "title": "例题 1：异或真值表",
+              "stem": "写出 XOR 门在 (A,B) = (0,0)、(0,1)、(1,0)、(1,1) 时的输出 Y。",
+              "steps": [
+                "两个输入相同时输出 0。",
+                "两个输入不同时输出 1。",
+                "按顺序得到 0、1、1、0。"
+              ],
+              "answer": "Y：0、1、1、0",
+              "questionId": "q_truth_xor"
+            },
+            {
+              "id": "ex_xor_2",
+              "title": "例题 2：逻辑门选择",
+              "stem": "需要“两个输入都同时为 1 时才输出 1”，应选哪种逻辑门？",
+              "steps": [
+                "XOR：不同为 1，不符合。",
+                "OR：有 1 就为 1，不符合。",
+                "AND：全 1 才为 1，符合。"
+              ],
+              "answer": "AND 门"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "title": "局域网拓扑与排障",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "先画拓扑，再配地址"
+            },
+            {
+              "type": "paragraph",
+              "text": "小型局域网通常由 PC、交换机、路由器和服务器组成。交换机连接同一局域网内的终端；路由器负责不同网络之间的转发。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "PC 与服务器接入交换机",
+                "交换机上联路由器",
+                "排障时先确认链路，再检查 IP/VLAN，最后验证服务"
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "拓扑仿真里切换到“连线”模式，从一个节点拖到另一个节点即可建链；诊断模式可点选故障节点。"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_net_1",
+              "title": "例题 1：小型局域网拓扑",
+              "stem": "两台 PC 和一台服务器要接入同一个局域网，再上联路由器，应怎样连接？",
+              "steps": [
+                "两台 PC 和服务器都接入交换机。",
+                "交换机上联路由器。",
+                "检查每条链路后再配置 IP。"
+              ],
+              "answer": "PC1 → 交换机 ← 服务器；交换机 → 路由器"
+            },
+            {
+              "id": "ex_net_2",
+              "title": "例题 2：查看 IP 配置",
+              "stem": "Windows 命令行中查看本机 IP 地址的命令是什么？",
+              "steps": [
+                "打开命令提示符。",
+                "输入 ipconfig 并回车。",
+                "在输出中查看 IPv4 地址等信息。"
+              ],
+              "answer": "ipconfig",
+              "questionId": "q_short_command"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_process",
+      "title": "装配、表单与虚拟实验",
+      "description": "把 3D 装配、业务表单和虚拟实验流程串起来。",
+      "category": "53",
+      "tags": [
+        "装配",
+        "流程",
+        "虚拟实验"
+      ],
+      "estimatedMinutes": 40,
+      "lessons": [
+        {
+          "id": "f1",
+          "title": "3D 装配与操作顺序",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "先底座，再模块，最后盖板"
+            },
+            {
+              "type": "paragraph",
+              "text": "装配题不仅检查零件放在哪个工位，还检查朝向和放置顺序。先拖入底座，再放模块，最后把盖板旋转 90° 放到盖板位。"
+            },
+            {
+              "type": "image",
+              "text": "media/workflow.png"
+            },
+            {
+              "type": "tip",
+              "text": "选中零件后使用“旋转 90°”；放错了可以用“放回零件盘”撤销。"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_asm_1",
+              "title": "例题 1：装配顺序",
+              "stem": "底座、模块、盖板依次装到三个工位，盖板还需要旋转 90°，正确顺序是什么？",
+              "steps": [
+                "把底座拖到工位 1。",
+                "把模块拖到工位 2。",
+                "把盖板拖到工位 3，并旋转 90°。",
+                "检查放置顺序与朝向。"
+              ],
+              "answer": "底座 → 模块 → 盖板（旋转 90°）"
+            },
+            {
+              "id": "ex_asm_2",
+              "title": "例题 2：装配检查",
+              "stem": "为什么装配题既要检查工位，又要检查旋转角度和顺序？",
+              "steps": [
+                "工位决定零件位置是否正确。",
+                "旋转决定朝向是否满足装配要求。",
+                "顺序体现实际装配工艺，顺序错误可能导致返工。"
+              ],
+              "answer": "位置、朝向、顺序共同决定装配是否正确"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "title": "表单流程与虚拟实验",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "按流程填写，按目标连线"
+            },
+            {
+              "type": "paragraph",
+              "text": "表单题包含必填校验、条件分支和答案检查。虚拟实验题要连接正确端口，并把可调参数调到目标值。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "表单：人员类型决定后续步骤",
+                "虚拟实验：水浴锅出水接循环泵入口，泵出口接回水",
+                "参数：温度 60℃、转速 5"
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "评分页会列出每个维度、每项检查与可选建议；建议规则来自包内的 scoring.json。"
+            }
+          ],
+          "examples": [
+            {
+              "id": "ex_form_1",
+              "title": "例题 1：表单分支",
+              "stem": "报销表单中，“人员类型”选择“教师”时，流程是否进入“学生附加信息”？",
+              "steps": [
+                "流程检查分支条件：人员类型 == 学生。",
+                "当前为教师，条件不成立。",
+                "直接进入下一步“费用明细”。"
+              ],
+              "answer": "不进入学生步骤，直接进入费用明细"
+            },
+            {
+              "id": "ex_lab_1",
+              "title": "例题 2：虚拟实验目标",
+              "stem": "水浴循环实验的目标接线和参数是什么？",
+              "steps": [
+                "水浴锅出水口接循环泵入口。",
+                "循环泵出口接水浴锅回水口。",
+                "温度调至 60℃，转速调至 5。"
+              ],
+              "answer": "出水→泵入口；泵出口→回水；温度 60℃，转速 5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "format": "emooo.package",
+  "formatVersion": 1,
+  "id": "org.emooo.sample.validation",
+  "name": "易模仿真验证包（样例）",
+  "version": "1.0.0",
+  "author": "emooo sample",
+  "description": "用于验证学习包格式、评分算法与六类仿真交互的最小样例。不是正式题库，可自由改写。",
+  "license": "CC0-1.0",
+  "categories": [
+    "51",
+    "46",
+    "53"
+  ],
+  "createdAt": "2026-12-23",
+  "icon": "media/icon.png"
+}

@@ -1,0 +1,848 @@
+{
+  "simulations": [
+    {
+      "id": "sim_circuit_basic",
+      "engine": "circuit",
+      "title": "串联电路：接线并测量",
+      "description": "把电源、开关、电阻和电压表连成指定回路，闭合开关并满足读数目标。",
+      "category": "51",
+      "difficulty": 2,
+      "points": 12,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 600,
+      "config": {
+        "components": [
+          {
+            "id": "bat",
+            "type": "battery",
+            "label": "电源",
+            "x": 0.22,
+            "y": 0.25,
+            "value": 6,
+            "adjustable": true,
+            "min": 3,
+            "max": 12
+          },
+          {
+            "id": "sw",
+            "type": "switch",
+            "label": "S1",
+            "x": 0.5,
+            "y": 0.15,
+            "closed": false
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "label": "R1",
+            "x": 0.78,
+            "y": 0.25,
+            "value": 6,
+            "adjustable": true,
+            "min": 1,
+            "max": 20
+          },
+          {
+            "id": "vm",
+            "type": "voltmeter",
+            "label": "V",
+            "x": 0.5,
+            "y": 0.68
+          }
+        ],
+        "palette": [
+          {
+            "type": "resistor",
+            "label": "电阻",
+            "value": 10,
+            "adjustable": true,
+            "min": 1,
+            "max": 100
+          }
+        ],
+        "wires": [],
+        "target": {
+          "wireCheck": "exact",
+          "wires": [
+            [
+              "bat.a",
+              "sw.a"
+            ],
+            [
+              "sw.b",
+              "r1.a"
+            ],
+            [
+              "r1.b",
+              "bat.b"
+            ],
+            [
+              "r1.a",
+              "vm.a"
+            ],
+            [
+              "r1.b",
+              "vm.b"
+            ]
+          ],
+          "switches": [
+            {
+              "componentId": "sw",
+              "closed": true
+            }
+          ],
+          "measurements": [
+            {
+              "componentId": "vm",
+              "property": "voltage",
+              "value": 6,
+              "tolerance": 0.05
+            },
+            {
+              "componentId": "r1",
+              "property": "current",
+              "value": 1,
+              "tolerance": 0.02
+            }
+          ]
+        },
+        "waveform": {
+          "prompt": "对照参考波形，调节形状、振幅和频率，使两条波形重合。",
+          "shape": "sine",
+          "amplitude": 6,
+          "frequency": 20,
+          "amplitudeMax": 10,
+          "frequencyMax": 50,
+          "amplitudeTolerance": 0.2,
+          "frequencyTolerance": 1.0
+        },
+        "symbols": {
+          "resistor": "media/graphics/circuit-resistor.svg",
+          "battery": "media/graphics/circuit-battery.svg",
+          "switch": {
+            "closed": "media/graphics/circuit-switch-closed.svg",
+            "open": "media/graphics/circuit-switch-open.svg"
+          },
+          "voltmeter": "media/graphics/circuit-voltmeter.svg",
+          "ammeter": "media/graphics/circuit-ammeter.svg",
+          "lamp": "media/graphics/circuit-lamp.svg",
+          "motor": "media/graphics/circuit-motor.svg",
+          "fuse": "media/graphics/circuit-fuse.svg"
+        }
+      }
+    },
+    {
+      "id": "sim_circuit_fault",
+      "engine": "circuit",
+      "title": "电路排故：找出故障元件",
+      "description": "闭合开关后灯泡不亮。根据读数与故障现象，在电路图上点选故障元件。",
+      "category": "51",
+      "difficulty": 3,
+      "points": 8,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 300,
+      "config": {
+        "components": [
+          {
+            "id": "bat",
+            "type": "battery",
+            "label": "电源",
+            "x": 0.18,
+            "y": 0.35,
+            "value": 6
+          },
+          {
+            "id": "sw",
+            "type": "switch",
+            "label": "S1",
+            "x": 0.38,
+            "y": 0.2,
+            "closed": true
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "label": "R1",
+            "x": 0.58,
+            "y": 0.35,
+            "value": 6
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "label": "R2",
+            "x": 0.78,
+            "y": 0.35,
+            "value": 6
+          },
+          {
+            "id": "lamp",
+            "type": "lamp",
+            "label": "灯泡",
+            "x": 0.58,
+            "y": 0.72,
+            "value": 12
+          }
+        ],
+        "wires": [
+          [
+            "bat.a",
+            "sw.a"
+          ],
+          [
+            "sw.b",
+            "r1.a"
+          ],
+          [
+            "r1.b",
+            "r2.a"
+          ],
+          [
+            "r2.b",
+            "bat.b"
+          ],
+          [
+            "r1.b",
+            "lamp.a"
+          ],
+          [
+            "lamp.b",
+            "bat.b"
+          ]
+        ],
+        "target": {
+          "wireCheck": "none"
+        },
+        "diagnosis": {
+          "prompt": "点选导致灯泡不亮的故障元件",
+          "answerComponentId": "r2",
+          "inject": {
+            "componentId": "r2",
+            "type": "open"
+          }
+        },
+        "symbols": {
+          "resistor": "media/graphics/circuit-resistor.svg",
+          "battery": "media/graphics/circuit-battery.svg",
+          "switch": {
+            "closed": "media/graphics/circuit-switch-closed.svg",
+            "open": "media/graphics/circuit-switch-open.svg"
+          },
+          "voltmeter": "media/graphics/circuit-voltmeter.svg",
+          "ammeter": "media/graphics/circuit-ammeter.svg",
+          "lamp": "media/graphics/circuit-lamp.svg",
+          "motor": "media/graphics/circuit-motor.svg",
+          "fuse": "media/graphics/circuit-fuse.svg"
+        }
+      }
+    },
+    {
+      "id": "sim_circuit_sandbox",
+      "engine": "circuit",
+      "title": "电路自由练习台",
+      "description": "自由添加元件、移动位置、拖拽端点连线、调节电压或电阻。",
+      "category": "51",
+      "difficulty": 1,
+      "points": 0,
+      "mode": "sandbox",
+      "config": {
+        "components": [
+          {
+            "id": "bat",
+            "type": "battery",
+            "label": "可调电源",
+            "x": 0.25,
+            "y": 0.35,
+            "value": 6,
+            "adjustable": true,
+            "min": 0,
+            "max": 24
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "label": "R1",
+            "x": 0.65,
+            "y": 0.35,
+            "value": 10,
+            "adjustable": true,
+            "min": 1,
+            "max": 100
+          }
+        ],
+        "palette": [
+          {
+            "type": "resistor",
+            "label": "电阻",
+            "value": 10,
+            "adjustable": true,
+            "min": 1,
+            "max": 100
+          },
+          {
+            "type": "lamp",
+            "label": "灯泡",
+            "value": 20
+          },
+          {
+            "type": "switch",
+            "label": "开关"
+          },
+          {
+            "type": "voltmeter",
+            "label": "电压表"
+          },
+          {
+            "type": "ammeter",
+            "label": "电流表"
+          }
+        ],
+        "wires": [],
+        "symbols": {
+          "resistor": "media/graphics/circuit-resistor.svg",
+          "battery": "media/graphics/circuit-battery.svg",
+          "switch": {
+            "closed": "media/graphics/circuit-switch-closed.svg",
+            "open": "media/graphics/circuit-switch-open.svg"
+          },
+          "voltmeter": "media/graphics/circuit-voltmeter.svg",
+          "ammeter": "media/graphics/circuit-ammeter.svg",
+          "lamp": "media/graphics/circuit-lamp.svg",
+          "motor": "media/graphics/circuit-motor.svg",
+          "fuse": "media/graphics/circuit-fuse.svg"
+        }
+      }
+    },
+    {
+      "id": "sim_python_sum",
+      "engine": "python",
+      "title": "补全代码：1 到 n 的和",
+      "description": "读取整数 n，输出 1 + 2 + ... + n。补全初始代码并通过全部测试。",
+      "category": "51",
+      "difficulty": 2,
+      "points": 10,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 300,
+      "config": {
+        "starterCode": "n = int(input())\ns = 0\n# 在这里补全代码\nprint(s)\n",
+        "tests": [
+          {
+            "name": "n=5",
+            "stdin": "5",
+            "expectedOutput": "15"
+          },
+          {
+            "name": "n=1",
+            "stdin": "1",
+            "expectedOutput": "1"
+          },
+          {
+            "name": "隐藏用例 n=100",
+            "stdin": "100",
+            "expectedOutput": "5050",
+            "hidden": true
+          }
+        ],
+        "hint": "使用 for i in range(1, n + 1) 累加到 s。",
+        "timeoutMs": 2000
+      }
+    },
+    {
+      "id": "sim_topology_lan",
+      "engine": "topology",
+      "title": "组建小型局域网",
+      "description": "把 PC、服务器和路由器连接到交换机。切到“连线”模式，从一个节点拖到另一个节点。",
+      "category": "51",
+      "difficulty": 2,
+      "points": 10,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 480,
+      "config": {
+        "kind": "topology",
+        "nodes": [
+          {
+            "id": "pc1",
+            "label": "PC1",
+            "type": "pc",
+            "x": 0.2,
+            "y": 0.28
+          },
+          {
+            "id": "sw1",
+            "label": "交换机",
+            "type": "switch",
+            "x": 0.5,
+            "y": 0.28
+          },
+          {
+            "id": "server",
+            "label": "服务器",
+            "type": "server",
+            "x": 0.8,
+            "y": 0.28
+          },
+          {
+            "id": "router",
+            "label": "路由器",
+            "type": "router",
+            "x": 0.5,
+            "y": 0.65
+          }
+        ],
+        "palette": [
+          {
+            "type": "pc",
+            "label": "PC"
+          },
+          {
+            "type": "switch",
+            "label": "交换机"
+          }
+        ],
+        "edges": [],
+        "target": {
+          "edgeCheck": "exact",
+          "edges": [
+            [
+              "pc1",
+              "sw1"
+            ],
+            [
+              "sw1",
+              "server"
+            ],
+            [
+              "sw1",
+              "router"
+            ]
+          ]
+        },
+        "symbols": {
+          "pc": "media/graphics/topology-pc.svg",
+          "switch": "media/graphics/topology-switch.svg",
+          "router": "media/graphics/topology-router.svg",
+          "server": "media/graphics/topology-server.svg",
+          "firewall": "media/graphics/topology-firewall.svg",
+          "start": "media/graphics/flowchart-start.svg",
+          "end": "media/graphics/flowchart-end.svg",
+          "terminator": "media/graphics/flowchart-end.svg",
+          "process": "media/graphics/flowchart-process.svg",
+          "decision": "media/graphics/flowchart-decision.svg"
+        }
+      }
+    },
+    {
+      "id": "sim_flowchart_sandbox",
+      "engine": "topology",
+      "title": "流程图自由绘制台",
+      "description": "自由添加节点、拖动布局并在节点之间连线。",
+      "category": "51",
+      "difficulty": 1,
+      "points": 0,
+      "mode": "sandbox",
+      "config": {
+        "kind": "flowchart",
+        "directed": true,
+        "nodes": [
+          {
+            "id": "start",
+            "label": "开始",
+            "type": "start",
+            "x": 0.25,
+            "y": 0.2
+          },
+          {
+            "id": "input",
+            "label": "输入数据",
+            "type": "process",
+            "x": 0.25,
+            "y": 0.55
+          }
+        ],
+        "palette": [
+          {
+            "type": "process",
+            "label": "处理"
+          },
+          {
+            "type": "decision",
+            "label": "判断"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "input"
+          }
+        ],
+        "symbols": {
+          "pc": "media/graphics/topology-pc.svg",
+          "switch": "media/graphics/topology-switch.svg",
+          "router": "media/graphics/topology-router.svg",
+          "server": "media/graphics/topology-server.svg",
+          "firewall": "media/graphics/topology-firewall.svg",
+          "start": "media/graphics/flowchart-start.svg",
+          "end": "media/graphics/flowchart-end.svg",
+          "terminator": "media/graphics/flowchart-end.svg",
+          "process": "media/graphics/flowchart-process.svg",
+          "decision": "media/graphics/flowchart-decision.svg"
+        }
+      }
+    },
+    {
+      "id": "sim_assembly_box",
+      "engine": "assembly3d",
+      "title": "装配训练：底座、模块与盖板",
+      "description": "把三个零件拖到对应工位，盖板旋转 90°，并保持底座→模块→盖板的装配顺序。",
+      "category": "46",
+      "difficulty": 2,
+      "points": 10,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 480,
+      "config": {
+        "parts": [
+          {
+            "id": "base",
+            "label": "底座",
+            "rotation": 0,
+            "model": "media/models/base.obj"
+          },
+          {
+            "id": "module",
+            "label": "模块",
+            "rotation": 0,
+            "model": "media/models/module.obj"
+          },
+          {
+            "id": "cover",
+            "label": "盖板",
+            "rotation": 0,
+            "model": "media/models/cover.obj"
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "label": "底座位",
+            "x": 0.25,
+            "y": 0.35
+          },
+          {
+            "id": "s2",
+            "label": "模块位",
+            "x": 0.5,
+            "y": 0.35
+          },
+          {
+            "id": "s3",
+            "label": "盖板位",
+            "x": 0.75,
+            "y": 0.35
+          }
+        ],
+        "initial": [],
+        "target": {
+          "placements": [
+            {
+              "partId": "base",
+              "slotId": "s1",
+              "rotation": 0
+            },
+            {
+              "partId": "module",
+              "slotId": "s2",
+              "rotation": 0
+            },
+            {
+              "partId": "cover",
+              "slotId": "s3",
+              "rotation": 90
+            }
+          ],
+          "requireOrder": true,
+          "order": [
+            "base",
+            "module",
+            "cover"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sim_form_finance",
+      "engine": "form",
+      "title": "差旅报销登记",
+      "description": "按流程填写表单；人员类型会决定是否进入“学生附加信息”步骤。",
+      "category": "53",
+      "difficulty": 2,
+      "points": 10,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 600,
+      "config": {
+        "steps": [
+          {
+            "id": "applicant",
+            "title": "申请人信息",
+            "description": "先填写申请人和人员类型。",
+            "fields": [
+              {
+                "id": "name",
+                "label": "姓名",
+                "type": "text",
+                "required": true,
+                "placeholder": "请输入姓名"
+              },
+              {
+                "id": "identity",
+                "label": "人员类型",
+                "type": "radio",
+                "required": true,
+                "answer": "teacher",
+                "options": [
+                  {
+                    "value": "student",
+                    "label": "学生"
+                  },
+                  {
+                    "value": "teacher",
+                    "label": "教师"
+                  }
+                ]
+              }
+            ],
+            "branches": [
+              {
+                "when": {
+                  "field": "identity",
+                  "equals": "student"
+                },
+                "next": "student_step"
+              }
+            ],
+            "next": "expense"
+          },
+          {
+            "id": "student_step",
+            "title": "学生附加信息",
+            "fields": [
+              {
+                "id": "school",
+                "label": "学校",
+                "type": "text",
+                "required": true
+              }
+            ],
+            "next": "expense"
+          },
+          {
+            "id": "expense",
+            "title": "费用明细",
+            "fields": [
+              {
+                "id": "amount",
+                "label": "金额（元）",
+                "type": "number",
+                "required": true,
+                "answer": "860",
+                "tolerance": 0.01
+              },
+              {
+                "id": "category",
+                "label": "费用类别",
+                "type": "select",
+                "required": true,
+                "answer": "住宿",
+                "options": [
+                  "交通",
+                  "住宿",
+                  "餐饮"
+                ]
+              },
+              {
+                "id": "note",
+                "label": "备注",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "next": null
+          }
+        ],
+        "target": {
+          "expectedPath": [
+            "applicant",
+            "expense"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sim_lab_mix",
+      "engine": "lab",
+      "title": "虚拟实验：恒温水浴循环",
+      "description": "连接水浴锅与循环泵，把水浴温度调到 60℃，泵转速调到 5。",
+      "category": "46",
+      "difficulty": 2,
+      "points": 10,
+      "dimensions": {
+        "operation": 1.0
+      },
+      "mode": "task",
+      "timeLimitSeconds": 600,
+      "config": {
+        "items": [
+          {
+            "id": "tank",
+            "label": "恒温水浴锅",
+            "x": 0.24,
+            "y": 0.36,
+            "ports": [
+              {
+                "id": "out",
+                "label": "出水",
+                "x": 1.0,
+                "y": 0.35
+              },
+              {
+                "id": "back",
+                "label": "回水",
+                "x": 1.0,
+                "y": 0.72
+              }
+            ],
+            "params": {
+              "temperature": {
+                "label": "温度",
+                "value": 25,
+                "adjustable": true,
+                "min": 20,
+                "max": 100
+              }
+            },
+            "type": "waterbath"
+          },
+          {
+            "id": "pump",
+            "label": "循环泵",
+            "x": 0.68,
+            "y": 0.36,
+            "ports": [
+              {
+                "id": "in",
+                "label": "入口",
+                "x": 0.0,
+                "y": 0.35
+              },
+              {
+                "id": "out",
+                "label": "出口",
+                "x": 0.0,
+                "y": 0.72
+              }
+            ],
+            "params": {
+              "speed": {
+                "label": "转速",
+                "value": 0,
+                "adjustable": true,
+                "min": 0,
+                "max": 10
+              }
+            },
+            "type": "pump"
+          },
+          {
+            "id": "sensor",
+            "label": "温度传感器",
+            "x": 0.46,
+            "y": 0.74,
+            "ports": [
+              {
+                "id": "probe",
+                "label": "探头",
+                "x": 0.0,
+                "y": 0.5
+              }
+            ],
+            "params": {},
+            "type": "sensor"
+          }
+        ],
+        "palette": [
+          {
+            "id": "beaker",
+            "label": "烧杯",
+            "type": "beaker",
+            "ports": [
+              {
+                "id": "p",
+                "label": "口",
+                "x": 0.5,
+                "y": 0.0
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "wires": [],
+        "target": {
+          "nets": [
+            [
+              "tank.out",
+              "pump.in"
+            ],
+            [
+              "pump.out",
+              "tank.back"
+            ]
+          ],
+          "parameters": [
+            {
+              "itemId": "tank",
+              "key": "temperature",
+              "value": 60,
+              "tolerance": 0.5
+            },
+            {
+              "itemId": "pump",
+              "key": "speed",
+              "value": 5,
+              "tolerance": 0.1
+            }
+          ]
+        },
+        "symbols": {
+          "waterbath": "media/graphics/lab-waterbath.svg",
+          "tank": "media/graphics/lab-waterbath.svg",
+          "basin": "media/graphics/lab-waterbath.svg",
+          "pump": "media/graphics/lab-pump.svg",
+          "sensor": "media/graphics/lab-sensor.svg",
+          "thermometer": "media/graphics/lab-sensor.svg",
+          "beaker": "media/graphics/lab-beaker.svg",
+          "hotplate": "media/graphics/lab-hotplate.svg",
+          "heater": "media/graphics/lab-hotplate.svg",
+          "balance": "media/graphics/lab-balance.svg",
+          "scale": "media/graphics/lab-balance.svg"
+        }
+      }
+    }
+  ]
+}
